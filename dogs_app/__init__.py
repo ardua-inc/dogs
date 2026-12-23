@@ -6,10 +6,11 @@ from flask import Flask, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import LoginManager
+from sqlalchemy.exc import OperationalError
 
 # Semantic version - the single source of truth. Bump on every merge to main
 # and add a matching entry to CHANGELOG.md (tests enforce that they agree).
-__version__ = '2.0.3'
+__version__ = '2.0.4'
 
 db = SQLAlchemy()
 migrate = Migrate()
@@ -42,6 +43,7 @@ def create_app(config_name=None):
     from dogs_app.routes.dogs import dogs_bp
     from dogs_app.routes.photos import photos_bp
     from dogs_app.routes.medical import medical_bp
+    from dogs_app.routes.weight import weight_bp
     from dogs_app.routes.admin import admin_bp
     from dogs_app.routes.about import about_bp
 
@@ -49,6 +51,7 @@ def create_app(config_name=None):
     app.register_blueprint(dogs_bp)
     app.register_blueprint(photos_bp)
     app.register_blueprint(medical_bp)
+    app.register_blueprint(weight_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(about_bp)
 
@@ -68,10 +71,22 @@ def create_app(config_name=None):
 
     # Create tables and seed admin user
     with app.app_context():
-        db.create_all()
+        _create_tables()
         _seed_admin_user()
 
     return app
+
+
+def _create_tables():
+    """Create missing tables, tolerating other workers doing the same.
+
+    Every gunicorn worker runs this at startup, so after a release that adds a
+    table one worker can create it between another's check and its CREATE.
+    """
+    try:
+        db.create_all()
+    except OperationalError:
+        db.create_all()  # Sees the other worker's table; a real fault raises again
 
 
 def _seed_admin_user():

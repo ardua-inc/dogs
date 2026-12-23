@@ -113,6 +113,34 @@
     </div>
 </div>
 
+<!-- Weight Card -->
+<div class="card" id="weight">
+    <div class="card-header">
+        <h3>Weight</h3>
+    </div>
+    {% if weight.rows %}
+    {% set editable = true %}
+    {% include '_weight_table.html' %}
+    {% else %}
+    <p class="no-content">No weight entries yet.</p>
+    {% endif %}
+
+    <div class="upload-section">
+        <h4>Log Weight</h4>
+        <form method="POST" action="{{ url_for('weight.add_weight', dog_id=dog.id) }}">
+            <input type="date" id="weight-date" name="date" aria-label="Date weighed" required>
+            <input type="number" name="weight" step="any" min="0.1" max="{{ weight.max }}" inputmode="decimal" placeholder="Weight" aria-label="Weight" required>
+            <select name="unit" aria-label="Unit">
+                {% for unit in weight.units %}
+                <option value="{{ unit }}" {% if unit == weight.unit %}selected{% endif %}>{{ unit }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="notes" placeholder="Notes (optional)" aria-label="Notes">
+            <button type="submit">Log Weight</button>
+        </form>
+    </div>
+</div>
+
 <!-- Medical Records Card -->
 <div class="card">
     <div class="card-header">
@@ -223,6 +251,11 @@
 </div>
 
 <script>
+    // Default to today in the browser's time zone (the server runs in UTC)
+    const today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    document.getElementById('weight-date').value = today.toISOString().slice(0, 10);
+
     const photos = [
         {% for photo in photos %}
         {

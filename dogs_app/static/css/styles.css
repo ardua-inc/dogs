@@ -579,6 +579,7 @@ input[type="text"],
 input[type="password"],
 input[type="email"],
 input[type="date"],
+input[type="number"],
 input[type="file"],
 select,
 textarea {
@@ -914,4 +915,138 @@ td a:hover {
 
 .changelog-back {
     margin-bottom: 20px;
+}
+
+/* Weight history */
+.unit-switch a {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid #ced4da;
+    font-size: 13px;
+    color: #333;
+    text-decoration: none;
+}
+
+.unit-switch a:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.unit-switch a:last-child {
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+}
+
+.unit-switch a.active {
+    background-color: #6c757d;
+    color: white;
+}
+
+.weight-current {
+    margin: 0;
+    color: #555;
+}
+
+.weight-current strong {
+    font-size: 1.8rem;
+    color: #333;
+    margin-right: 8px;
+}
+
+.weight-current span {
+    display: inline-block;
+}
+
+.weight-as-of {
+    margin: 0 0 15px;
+    font-size: 13px;
+    color: #666;
+}
+
+.weight-chart {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.weight-chart svg {
+    display: block;
+}
+
+.weight-chart svg:focus-visible {
+    outline: 2px solid #257de0;
+}
+
+.weight-chart text {
+    font-size: 12px;
+    fill: #666;
+    font-variant-numeric: tabular-nums;
+}
+
+.weight-tooltip {
+    position: absolute;
+    top: 0;
+    padding: 6px 10px;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.weight-tooltip strong {
+    display: block;
+    font-size: 14px;
+    color: #333;
+}
+
+.weight-history {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.weight-history td.weight-value {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.weight-history td.weight-notes {
+    overflow-wrap: break-word;
+}
+
+.weight-history .record-box-actions {
+    margin: 0;
+    padding: 0;
+    border: none;
+    align-items: center;
+}
+
+.weight-history .record-box-actions form {
+    display: inline;
+}
+
+.weight-history .record-box-actions button {
+    padding: 0;
+    background: none;
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.weight-history .record-box-actions button:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .weight-history th,
+    .weight-history td {
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    .weight-history .record-box-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
 }

@@ -41,6 +41,7 @@ class Dog(db.Model):
     photos = db.relationship('DogPhoto', backref='dog', lazy='dynamic', cascade='all, delete-orphan')
     medical_records = db.relationship('MedicalRecord', backref='dog', lazy='dynamic', cascade='all, delete-orphan')
     vaccinations = db.relationship('Vaccination', backref='dog', lazy='dynamic', cascade='all, delete-orphan')
+    weight_entries = db.relationship('WeightEntry', backref='dog', lazy='dynamic', cascade='all, delete-orphan')
 
     @property
     def age(self):
@@ -145,3 +146,19 @@ class Vaccination(db.Model):
 
     def __repr__(self):
         return f'<Vaccination {self.vaccine_type} for dog {self.dog_id}>'
+
+
+class WeightEntry(db.Model):
+    """Dated weight measurement, stored in the unit it was entered in."""
+    __tablename__ = 'weight_entries'
+
+    id = db.Column(db.Integer, primary_key=True)
+    dog_id = db.Column(db.Integer, db.ForeignKey('dogs.id'), nullable=False)
+    date = db.Column(db.Date, nullable=False)
+    weight = db.Column(db.Float, nullable=False)
+    unit = db.Column(db.String(3), nullable=False, default='lbs')  # lbs, kg
+    notes = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+
+    def __repr__(self):
+        return f'<WeightEntry {self.weight} {self.unit} for dog {self.dog_id}>'

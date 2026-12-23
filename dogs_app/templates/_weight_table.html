@@ -1,0 +1,31 @@
+<div class="weight-history">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Weight</th>
+                <th>Notes</th>
+                {% if editable %}<th>Actions</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in weight.rows %}
+            <tr>
+                <td class="weight-value">{{ row.entry.date }}</td>
+                <td class="weight-value">{{ '%.1f'|format(row.value) }} {{ weight.unit }}</td>
+                <td class="weight-notes">{{ row.entry.notes or '' }}</td>
+                {% if editable %}
+                <td>
+                    <div class="record-box-actions">
+                        <a href="{{ url_for('weight.edit_weight', dog_id=dog.id, entry_id=row.entry.id) }}">Edit</a>
+                        <form method="POST" action="{{ url_for('weight.delete_weight', dog_id=dog.id, entry_id=row.entry.id) }}" onsubmit="return confirm('Delete this weight entry?');">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
