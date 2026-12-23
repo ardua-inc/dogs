@@ -4,6 +4,9 @@ All notable changes to Comanche Dogs. The version lives in `dogs_app/__init__.py
 (`__version__`) and is bumped by one patch level on every merge to `main`. Entries are shown on
 the About page, so write bullets as plain text (no Markdown formatting).
 
+## [2.0.4] - 2026-12-23
+- Add weight history: log dated weights in lbs or kg with notes, and see the current weight, the change since last time, a chart and the full history on each dog's page
+
 ## [2.0.3] - 2026-11-25
 - Add a favicon (orange paw print): favicon.ico at the site root plus SVG, 32 px PNG and Apple touch icon, linked from every page.
 

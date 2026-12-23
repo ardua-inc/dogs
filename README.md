@@ -9,6 +9,7 @@ MIT License © 2026 Ardua, Inc.
 
 - **Dog Management**: Track dogs with photos, breed, birthdate, microchip info, and status
 - **Photo Gallery**: Upload multiple photos with automatic thumbnail generation, slideshow mode
+- **Weight History**: Log weights in lbs or kg, with a chart, change since last time, and notes
 - **Medical Records**: Upload and organize veterinary documents by category
 - **Vaccination Tracking**: Record vaccinations with due date reminders
 - **User Management**: Role-based access (admin, doctor, viewer)
@@ -46,11 +47,12 @@ Dogs/
 │   │   ├── dogs.py           # Dog CRUD
 │   │   ├── photos.py         # Photo management, slideshow
 │   │   ├── medical.py        # Medical records
+│   │   ├── weight.py         # Weight history
 │   │   ├── admin.py          # User management
 │   │   └── about.py          # About page and changelog view
 │   ├── templates/            # Jinja2 templates
 │   ├── static/               # CSS, JS, images
-│   └── utils/                # Image processing, changelog parsing
+│   └── utils/                # Image processing, changelog parsing, weight units
 ├── migrations/               # Flask-Migrate database migrations
 ├── tests/                    # pytest test suite
 ├── deploy/                   # Deployment configurations
@@ -91,7 +93,8 @@ Uses SQLite by default. Database file location:
 - Development: `./dogs.db`
 - Production: `/app/data/dogs.db` (inside container)
 
-Run migrations:
+New tables are created automatically when the app starts. Changes to existing
+tables need a migration:
 ```bash
 FLASK_APP=wsgi:app flask db upgrade
 ```
@@ -133,7 +136,7 @@ pytest tests/ -v --cov=dogs_app --cov-report=term-missing
 | Role | Permissions |
 |------|-------------|
 | admin | Full access: manage users, dogs, photos, records |
-| doctor | Edit dogs, photos, medical records, vaccinations |
+| doctor | Edit dogs, photos, medical records, vaccinations, weights |
 | viewer | Read-only access to all data |
 
 ## API Routes
@@ -144,6 +147,9 @@ pytest tests/ -v --cov=dogs_app --cov-report=term-missing
 | `/dog/<id>` | Dog detail page |
 | `/dog/<id>/edit` | Edit dog (admin/doctor) |
 | `/dog/<id>/slideshow` | Photo slideshow |
+| `/add_weight/<dog_id>` | Log a weight (admin/doctor) |
+| `/edit_weight/<dog_id>/<entry_id>` | Edit a weight entry (admin/doctor) |
+| `/delete_weight/<dog_id>/<entry_id>` | Delete a weight entry (admin/doctor, POST) |
 | `/slideshow` | All dogs slideshow (random) |
 | `/about` | Version info (version links to changelog) |
 | `/about/changelog` | Release history from CHANGELOG.md |

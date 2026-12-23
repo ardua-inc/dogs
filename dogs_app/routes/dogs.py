@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from flask import Blueprint, render_template, redirect, url_for, flash, request, abort
 from flask_login import login_required, current_user
 from dogs_app.models import Dog, Vaccination
+from dogs_app.routes.weight import get_weight_history
 from dogs_app import db
 
 dogs_bp = Blueprint('dogs', __name__)
@@ -53,6 +54,7 @@ def dog_detail(dog_id):
                            photos=photos,
                            medical_records=medical_records,
                            vaccinations=vaccinations,
+                           weight=get_weight_history(dog),
                            next_vaccination=next_vaccination)
 
 
@@ -128,7 +130,8 @@ def edit_dog(dog_id):
                            dog=dog,
                            photos=photos,
                            medical_records=medical_records,
-                           vaccinations=vaccinations)
+                           vaccinations=vaccinations,
+                           weight=get_weight_history(dog))
 
 
 @dogs_bp.route('/delete_dog/<int:dog_id>', methods=['POST'])

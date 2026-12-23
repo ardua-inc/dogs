@@ -88,6 +88,37 @@
     {% endif %}
 </div>
 
+<!-- Weight Card -->
+<div class="card" id="weight">
+    <div class="card-header">
+        <h3>Weight</h3>
+        {% if weight.rows %}
+        <div class="unit-switch" role="group" aria-label="Weight unit">
+            {% for unit in weight.units %}
+            <a href="{{ url_for('dogs.dog_detail', dog_id=dog.id, unit=unit) }}#weight" {% if unit == weight.unit %}class="active" aria-current="true"{% endif %}>{{ unit }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% if weight.rows %}
+    <p class="weight-current">
+        <strong>{{ '%.1f'|format(weight.rows[0].value) }} {{ weight.unit }}</strong>
+        {% if weight.change is not none %}
+        <span>{{ '%+.1f'|format(weight.change) }} {{ weight.unit }} since {{ weight.rows[1].entry.date }}</span>
+        {% endif %}
+    </p>
+    <p class="weight-as-of">as of {{ weight.rows[0].entry.date }}</p>
+    {% if weight.rows|length >= 2 %}
+    <div class="weight-chart" id="weight-chart"></div>
+    {% else %}
+    <p class="weight-as-of">Add another entry to see the chart.</p>
+    {% endif %}
+    {% include '_weight_table.html' %}
+    {% else %}
+    <p class="no-content">No weight entries.</p>
+    {% endif %}
+</div>
+
 <!-- Vaccinations Card -->
 <div class="card">
     <div class="card-header">
@@ -160,4 +191,13 @@
         {% endfor %}
     ];
 </script>
+{% endblock %}
+
+{% block extra_js %}
+{% if weight.rows|length >= 2 %}
+<script src="{{ url_for('static', filename='js/weight_chart.js') }}"></script>
+<script>
+    drawWeightChart(document.getElementById('weight-chart'), {{ weight.points|tojson }}, {{ weight.unit|tojson }});
+</script>
+{% endif %}
 {% endblock %}
